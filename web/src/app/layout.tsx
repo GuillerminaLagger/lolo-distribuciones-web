@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
-
+import Encabezado from "@/components/Encabezado";
 // tipografía para textos
 const barlow = Barlow({
   subsets: ["latin"],
@@ -28,9 +28,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
-      <body
+           <body
         className={`${barlow.variable} ${barlowSemiCondensed.variable} font-cuerpo text-grafito antialiased`}
       >
+        <Encabezado />
         {children}
       </body>
     </html>
