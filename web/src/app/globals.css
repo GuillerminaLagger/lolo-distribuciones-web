@@ -11,3 +11,19 @@
   --font-titulo: var(--font-barlow-semi-condensed);
   --font-cuerpo: var(--font-barlow);
 }
+
+/* animaciones del diseño */
+@theme {
+  --animate-subir: subir 0.9s ease-out both;
+  --animate-acercar: acercar 8s ease-out both;
+
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes acercar {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+}
