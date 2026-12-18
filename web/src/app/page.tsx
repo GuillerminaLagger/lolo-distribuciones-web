@@ -1,3 +1,4 @@
+import BandaEnvios from "@/components/BandaEnvios";
 import Portada from "@/components/Portada";
 import TarjetasClientes from "@/components/TarjetasClientes";
 
@@ -6,6 +7,7 @@ export default function Inicio() {
     <main>
       <Portada />
       <TarjetasClientes />
+      <BandaEnvios />
     </main>
   );
 }

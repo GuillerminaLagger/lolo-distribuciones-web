@@ -26,4 +26,22 @@
     from { transform: scale(1.08); }
     to { transform: scale(1); }
   }
+    --animate-camion: camion 9s linear infinite;
+  --animate-ruta: ruta 1s linear infinite;
+  --animate-pulso: pulso 2.4s infinite;
+
+  @keyframes camion {
+    from { transform: translateX(-120px); }
+    to { transform: translateX(100vw); }
+  }
+
+  @keyframes ruta {
+    to { stroke-dashoffset: -60; }
+  }
+
+  @keyframes pulso {
+    0% { box-shadow: 0 0 0 0 rgb(18 140 74 / 0.5); }
+    70% { box-shadow: 0 0 0 18px rgb(18 140 74 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(18 140 74 / 0); }
+  }
 }

@@ -1,0 +1,65 @@
+import Image from "next/image";
+import Link from "next/link";
+import { NEGOCIO } from "@/lib/datos";
+import { Anonymous_Pro } from "next/font/google";
+
+async function anioActual() {
+  "use cache";
+  return new Date().getFullYear();
+  
+}
+export default async function Pie() {
+  const anio = await anioActual();
+  return (
+    <footer className="bg-[#00114a] text-[#c7d3ea]">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="self-start justify-self-start rounded-xl bg-white px-4 py-3">
+          <Image
+            src="/logo-lolo.png"
+            alt="Lolo Distribuciones"
+            width={100}
+            height={52}
+          />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <strong className="text-white">Local</strong>
+          <span>{NEGOCIO.direccion}</span>
+          <span>{NEGOCIO.horario}</span>
+          <span>Sábados cerrado</span>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <strong className="text-white">Contacto</strong>
+          <a
+            href={NEGOCIO.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            WhatsApp {NEGOCIO.whatsapp}
+          </a>
+          <a
+            href={NEGOCIO.instagramLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            {NEGOCIO.instagram}
+          </a>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <strong className="text-white">Clientes</strong>
+          <Link href="/clientes" className="hover:text-white">Soy cliente</Link>
+          <Link href="/clientes?pestana=nuevo" className="hover:text-white">Quiero ser cliente</Link>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-7xl px-6 py-5 text-sm">
+          © {anio} {NEGOCIO.nombre} · Repuestos automotor y agrícola        </p>
+      </div>
+    </footer>
+  );
+}
