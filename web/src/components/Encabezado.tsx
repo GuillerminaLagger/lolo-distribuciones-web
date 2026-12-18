@@ -28,13 +28,14 @@ export default function Encabezado() {
 
       {/* Barra principal */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
-        <Link href="/" aria-label="Ir al inicio">
+             <Link href="/" aria-label="Ir al inicio" className="shrink-0">
           <Image
-            src="/logo-lolo.png"
-            alt="Lolo Distribuciones — Repuestos automotor y agrícola"
-            width={124}
-            height={64}
+            src="/logo.png"
+            alt="Lolo Distribuciones"
+            width={1000}
+            height={477}
             priority
+            style={{ width: "170px", height: "auto" }}
           />
         </Link>
 

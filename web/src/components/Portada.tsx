@@ -1,4 +1,4 @@
-import Image from "next/image";
+// import Image from "next/image";
 import Link from "next/link";
 import { NEGOCIO } from "@/lib/datos";
 import { IconoWhatsapp } from "@/components/Iconos";
@@ -6,7 +6,7 @@ import { IconoWhatsapp } from "@/components/Iconos";
 export default function Portada() {
   return (
     <section className="relative flex min-h-[620px] items-center overflow-hidden bg-marino text-white">
-      {/* foto de fondo (más adelante se puede reemplazar por un video) */}
+        {/* Foto de fondo: la activamos cuando tengamos la foto
       <Image
         src="/fotos/local.jpg"
         alt=""
@@ -15,6 +15,9 @@ export default function Portada() {
         sizes="100vw"
         className="object-cover object-[70%_50%] motion-safe:animate-acercar"
       />
+      */}
+
+      
 
       {/* degrade azul: tapa la foto detrás del texto y la deja ver a la derecha */}
       <div
