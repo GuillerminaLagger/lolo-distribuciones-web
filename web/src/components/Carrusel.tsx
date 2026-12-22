@@ -7,23 +7,39 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { NEGOCIO } from "@/lib/datos";
 
 type Slide = {
-  antetitulo?: string;
   titulo: string;
   texto: string;
   boton: { texto: string; href: string };
-  imagen?: { escritorio: string; celular: string; alt: string };
+  imagen: { escritorio: string; celular: string; alt: string };
 };
 
 const SLIDES: Slide[] = [
   {
-    antetitulo: "Rafaela, Santa Fe · Desde 2006",
     titulo: "Repuestos automotor y agrícola",
     texto: "Marcas de primera línea para talleres, comercios y el campo.",
     boton: { texto: "Ver productos", href: "/productos" },
+    imagen: {
+      escritorio: "/fotos/repuestos-escritorio.webp",
+      celular: "/fotos/repuestos-celular.webp",
+      alt: "Rodamiento, correa de distribución y filtro sobre fondo azul",
+    },
+  },
+  {
+    titulo: "Pedí por WhatsApp",
+    texto: "Contanos qué necesitás y te preparamos el pedido.",
+    boton: {
+      texto: "Hacer un pedido",
+      href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería hacer un pedido.")}`,
+    },
+    imagen: {
+      escritorio: "/fotos/caja-escritorio.webp",
+      celular: "/fotos/caja-celular.webp",
+      alt: "Caja de Lolo Distribuciones lista para enviar",
+    },
   },
   {
     titulo: "Te lo enviamos a donde estés",
-    texto: "Despachamos a todo el país por transporte.",
+    texto: "Despachamos a todo el país.",
     boton: {
       texto: "Consultar envío",
       href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería consultar por un envío.")}`,
@@ -35,9 +51,17 @@ const SLIDES: Slide[] = [
     },
   },
   {
-    titulo: "¿Tenés taller o comercio?",
-    texto: "Hacete cliente y accedé a precios y pedidos.",
-    boton: { texto: "Quiero ser cliente", href: "/clientes?pestana=nuevo" },
+    titulo: "También para el campo",
+    texto: "Correas agrícolas, rodamientos y más para tu maquinaria.",
+    boton: {
+      texto: "Consultar por WhatsApp",
+      href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería consultar por repuestos agrícolas.")}`,
+    },
+    imagen: {
+      escritorio: "/fotos/campo-escritorio.webp",
+      celular: "/fotos/campo-celular.webp",
+      alt: "Cosechadora trabajando en un campo de trigo al atardecer",
+    },
   },
 ];
 
@@ -75,39 +99,39 @@ export default function Carrusel() {
           <div
             key={slide.titulo}
             inert={!activo}
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              activo ? "opacity-100" : "opacity-0"
-            }`}
+            className={`absolute inset-0 transition-opacity duration-700 ${activo ? "opacity-100" : "opacity-0"
+              }`}
           >
-            {slide.imagen && (
-              <>
-                <Image
-                  src={slide.imagen.escritorio}
-                  alt={slide.imagen.alt}
-                  fill
-                  sizes="100vw"
-                  className="hidden object-cover md:block"
-                />
-                <Image
-                  src={slide.imagen.celular}
-                  alt={slide.imagen.alt}
-                  fill
-                  sizes="100vw"
-                  className="object-cover md:hidden"
-                />
-                <div className="absolute inset-0 bg-linear-to-b from-marino via-marino/70 to-transparent md:bg-linear-to-r md:via-marino/60" />
-              </>
-            )}
+            {/* Celular: foto de fondo con degradé para que se lea el texto */}
+            <Image
+              src={slide.imagen.celular}
+              alt={slide.imagen.alt}
+              fill
+              sizes="100vw"
+              priority={i === 0}
+              className="object-cover lg:hidden"
+            />
+            <div className="absolute inset-0 bg-linear-to-b from-marino via-marino/75 to-marino/10 lg:hidden" />
 
-            <div className="relative mx-auto grid h-full max-w-7xl items-start gap-12 px-6 pt-16 lg:items-center lg:pt-0">
+            {/* Compu: foto a pantalla completa con degradé azul desde la izquierda */}
+            <div className="absolute inset-0 hidden lg:block">
+              <Image
+                src={slide.imagen.escritorio}
+                alt={slide.imagen.alt}
+                fill
+                sizes="100vw"
+                priority={i === 0}
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-linear-to-r from-marino via-marino/70 to-transparent" />
+            </div>
+
+            {/* Texto */}
+            <div className="relative mx-auto flex h-full max-w-7xl items-start px-6 pt-14 lg:items-center lg:pt-0">
               <div
-                className={`flex max-w-xl flex-col gap-5 ${activo ? "motion-safe:animate-subir" : ""}`}
+                className={`flex max-w-xl flex-col gap-5 lg:w-1/2 lg:pr-12 ${activo ? "motion-safe:animate-subir" : ""
+                  }`}
               >
-                {slide.antetitulo && (
-                  <p className="text-sm font-semibold tracking-[0.2em] text-[#8fa6cf] uppercase">
-                    {slide.antetitulo}
-                  </p>
-                )}
                 <h2 className="font-titulo text-5xl leading-none font-extrabold md:text-6xl">
                   {slide.titulo}
                 </h2>
@@ -129,37 +153,38 @@ export default function Carrusel() {
         );
       })}
 
-           {/* Controles: flechas + puntitos */}
-      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-4">
-        <button
-          onClick={() => irA(actual - 1)}
-          aria-label="Anterior"
-          className="hidden rounded-full bg-white/15 p-2.5 transition hover:bg-white/30 md:block"
-        >
-          <FaChevronLeft />
-        </button>
+      {/* Controles: flechas + puntitos (alineados con el texto) */}
+      <div className="absolute inset-x-0 bottom-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 lg:justify-start">
+          <button
+            onClick={() => irA(actual - 1)}
+            aria-label="Anterior"
+            className="hidden rounded-full bg-white/15 p-2.5 transition hover:bg-white/30 md:block"
+          >
+            <FaChevronLeft />
+          </button>
 
-        <div className="flex gap-3">
-          {SLIDES.map((slide, i) => (
-            <button
-              key={slide.titulo}
-              onClick={() => irA(i)}
-              aria-label={`Ir al destacado ${i + 1}`}
-              aria-current={i === actual}
-              className={`h-2.5 rounded-full transition-all ${
-                i === actual ? "w-8 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
-              }`}
-            />
-          ))}
+          <div className="flex gap-3">
+            {SLIDES.map((slide, i) => (
+              <button
+                key={slide.titulo}
+                onClick={() => irA(i)}
+                aria-label={`Ir al destacado ${i + 1}`}
+                aria-current={i === actual}
+                className={`h-2.5 rounded-full transition-all ${i === actual ? "w-8 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
+                  }`}
+              />
+            ))}
+          </div>
+
+          <button
+            onClick={() => irA(actual + 1)}
+            aria-label="Siguiente"
+            className="hidden rounded-full bg-white/15 p-2.5 transition hover:bg-white/30 md:block"
+          >
+            <FaChevronRight />
+          </button>
         </div>
-
-        <button
-          onClick={() => irA(actual + 1)}
-          aria-label="Siguiente"
-          className="hidden rounded-full bg-white/15 p-2.5 transition hover:bg-white/30 md:block"
-        >
-          <FaChevronRight />
-        </button>
       </div>
     </section>
   );

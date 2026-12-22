@@ -3,7 +3,7 @@ import { IconoCandado, IconoNuevoCliente } from "@/components/Iconos";
 
 export default function TarjetasClientes() {
   return (
-    <section className="mx-auto grid max-w-7xl gap-5 px-6 pt-10 md:grid-cols-2">
+    <section className="mx-auto grid max-w-7xl gap-5 px-6 py-16 md:grid-cols-2">
       {/* Soy cliente */}
       <Link
         href="/clientes"

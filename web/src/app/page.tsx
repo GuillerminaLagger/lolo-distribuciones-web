@@ -1,6 +1,8 @@
 import Carrusel from "@/components/Carrusel";
 import CintaMarcas from "@/components/CintaMarcas";
 import TarjetasClientes from "@/components/TarjetasClientes";
+import Ubicacion from "@/components/Ubicacion";
+
 
 export default function Inicio() {
   return (
@@ -9,6 +11,7 @@ export default function Inicio() {
       <Carrusel />
       <CintaMarcas/>
       <TarjetasClientes />
+      <Ubicacion />
     </main>
   );
 }
