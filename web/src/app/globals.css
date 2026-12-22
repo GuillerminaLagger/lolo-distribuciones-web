@@ -44,4 +44,11 @@
     70% { box-shadow: 0 0 0 18px rgb(18 140 74 / 0); }
     100% { box-shadow: 0 0 0 0 rgb(18 140 74 / 0); }
   }
+
+    --animate-cinta: cinta 40s linear infinite;
+
+  @keyframes cinta {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 }

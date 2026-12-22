@@ -5,6 +5,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { MENU, NEGOCIO } from "@/lib/datos";
 
+// Mensajes de la cinta superior
+const MENSAJES_CINTA = [
+  "Envíos a todo el país",
+  "Repuestos automotor y agrícola",
+  `WhatsApp ${NEGOCIO.whatsapp}`,
+  NEGOCIO.horario,
+];
+
 export default function Encabezado() {
   // Estado del menú en celulares: abierto o cerrado
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -12,17 +20,19 @@ export default function Encabezado() {
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       {/* Franja superior */}
-      <div className="bg-marino text-sm text-[#c7d3ea]">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-8 gap-y-1 px-6 py-2">
-          <span>Envíos a todo el país · {NEGOCIO.horario}</span>
-          <a
-            href={NEGOCIO.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-white"
-          >
-            WhatsApp {NEGOCIO.whatsapp}
-          </a>
+            {/* Cinta superior en movimiento */}
+      <div className="overflow-hidden bg-marino py-2.5 text-sm font-bold text-white uppercase">
+        <div className="flex w-max motion-safe:animate-cinta hover:[animation-play-state:paused]">
+          {[0, 1].map((copia) => (
+            <ul key={copia} aria-hidden={copia === 1} className="flex shrink-0">
+              {[...MENSAJES_CINTA, ...MENSAJES_CINTA].map((mensaje, i) => (
+                <li key={i} className="flex items-center gap-8 px-8 whitespace-nowrap">
+                  {mensaje}
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#5b8def]" />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </div>
 
