@@ -37,3 +37,52 @@ export const PREGUNTAS = [
       "Buscalo en Productos por código, marca o descripción. Si no lo encontrás, escribinos por WhatsApp.",
   },
 ];
+
+// Rubros
+export const RUBROS = [
+  "Correas automotor",
+  "Correas agrícolas",
+  "Rodamientos",
+  "Kits de distribución",
+  "Bombas de agua",
+  "Kits de embrague",
+  "Tensores",
+  "Poleas",
+  "Crucetas",
+  "Tricetas",
+  "Crapodinas",
+  "Retenes",
+  "Filtros",
+  "Aceite",
+  "Mazas de rueda",
+  "Soportes cardan",
+  "Rótulas",
+  "Grasas",
+  "Líquidos refrigerantes",
+];
+
+// Marcas con las que trabajamos
+export const MARCAS = [
+  "SKF", "Dayco", "ZKL", "NSK", "NTN", "Wega", "Mann", "Shell",
+  "Continental", "Gates", "SABO", "Timken", "ETMA", "Everwear",
+];
+
+// Historia del negocio
+export const HISTORIA = [
+  { anio: "2006", texto: "Empezamos a vender repuestos." },
+  { anio: "2012", texto: "Abrimos el local en Av. Roque Sáenz Peña 685." },
+  { anio: "Hoy", texto: "Más de 45.000 artículos y envíos a todo el país." },
+];
+
+export type Marca = {
+  nombre: string;
+  logo: string;
+  escala?: number;
+};
+
+export const MARCAS_PRINCIPALES: Marca[] = [
+  { nombre: "SKF", logo: "/marcas/skf.png" },
+  { nombre: "Dayco", logo: "/marcas/dayco.png" },
+  { nombre: "ZKL", logo: "/marcas/zkl.png", escala: 1.4 },
+  { nombre: "NTN", logo: "/marcas/ntn.png" },
+];

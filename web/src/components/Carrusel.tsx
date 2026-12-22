@@ -1,0 +1,177 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { NEGOCIO, MARCAS_PRINCIPALES } from "@/lib/datos";
+import LogoMarca from "@/components/LogoMarca";
+
+type Slide = {
+  antetitulo?: string;
+  titulo: string;
+  texto: string;
+  boton: { texto: string; href: string };
+  imagen?: { escritorio: string; celular: string; alt: string };
+  conMarcas?: boolean;
+};
+
+const SLIDES: Slide[] = [
+  {
+    antetitulo: "Rafaela, Santa Fe · Desde 2006",
+    titulo: "Repuestos automotor y agrícola",
+    texto: "Marcas de primera línea para talleres, comercios y el campo.",
+    boton: { texto: "Ver productos", href: "/productos" },
+    conMarcas: true,
+  },
+  {
+    titulo: "Te lo enviamos a donde estés",
+    texto: "Despachamos a todo el país por transporte.",
+    boton: {
+      texto: "Consultar envío",
+      href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería consultar por un envío.")}`,
+    },
+    imagen: {
+      escritorio: "/fotos/envios-escritorio.webp",
+      celular: "/fotos/envios-celular.webp",
+      alt: "Camioneta de Lolo Distribuciones en una ruta entre campos",
+    },
+  },
+  {
+    titulo: "¿Tenés taller o comercio?",
+    texto: "Hacete cliente y accedé a precios y pedidos.",
+    boton: { texto: "Quiero ser cliente", href: "/clientes?pestana=nuevo" },
+  },
+];
+
+const INTERVALO = 6000; // milisegundos entre slide y slide
+
+export default function Carrusel() {
+  const [actual, setActual] = useState(0);
+  const [pausado, setPausado] = useState(false);
+
+  useEffect(() => {
+    if (pausado) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const id = setTimeout(() => setActual((a) => (a + 1) % SLIDES.length), INTERVALO);
+    return () => clearTimeout(id);
+  }, [actual, pausado]);
+
+  const irA = (i: number) => setActual((i + SLIDES.length) % SLIDES.length);
+
+  return (
+    <section
+      aria-roledescription="carrusel"
+      aria-label="Destacados"
+      className="relative h-[560px] overflow-hidden bg-marino text-white md:h-[600px]"
+      onMouseEnter={() => setPausado(true)}
+      onMouseLeave={() => setPausado(false)}
+    >
+      {SLIDES.map((slide, i) => {
+        const activo = i === actual;
+        const externo = slide.boton.href.startsWith("http");
+        const claseBoton =
+          "inline-block rounded-lg bg-white px-6 py-3 font-semibold text-marino transition hover:bg-gris-claro";
+
+        return (
+          <div
+            key={slide.titulo}
+            inert={!activo}
+            className={`absolute inset-0 transition-opacity duration-700 ${
+              activo ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {slide.imagen && (
+              <>
+                <Image
+                  src={slide.imagen.escritorio}
+                  alt={slide.imagen.alt}
+                  fill
+                  sizes="100vw"
+                  className="hidden object-cover md:block"
+                />
+                <Image
+                  src={slide.imagen.celular}
+                  alt={slide.imagen.alt}
+                  fill
+                  sizes="100vw"
+                  className="object-cover md:hidden"
+                />
+                <div className="absolute inset-0 bg-linear-to-b from-marino via-marino/70 to-transparent md:bg-linear-to-r md:via-marino/60" />
+              </>
+            )}
+
+            <div className="relative mx-auto grid h-full max-w-7xl items-start gap-12 px-6 pt-16 lg:grid-cols-2 lg:items-center lg:pt-0">
+              <div
+                className={`flex max-w-xl flex-col gap-5 ${activo ? "motion-safe:animate-subir" : ""}`}
+              >
+                {slide.antetitulo && (
+                  <p className="text-sm font-semibold tracking-[0.2em] text-[#8fa6cf] uppercase">
+                    {slide.antetitulo}
+                  </p>
+                )}
+                <h2 className="font-titulo text-5xl leading-none font-extrabold md:text-6xl">
+                  {slide.titulo}
+                </h2>
+                <p className="text-xl text-[#d5deee]">{slide.texto}</p>
+                <div>
+                  {externo ? (
+                    <a href={slide.boton.href} target="_blank" rel="noopener noreferrer" className={claseBoton}>
+                      {slide.boton.texto}
+                    </a>
+                  ) : (
+                    <Link href={slide.boton.href} className={claseBoton}>
+                      {slide.boton.texto}
+                    </Link>
+                  )}
+                </div>
+              </div>
+
+              {slide.conMarcas && (
+                <ul aria-label="Marcas principales" className="hidden grid-cols-2 gap-4 lg:grid">
+                  {MARCAS_PRINCIPALES.map((marca) => (
+                    <li key={marca.nombre}>
+                      <LogoMarca {...marca} grande />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        );
+      })}
+
+      {/* Flechas (solo compu) */}
+      <button
+        onClick={() => irA(actual - 1)}
+        aria-label="Anterior"
+        className="absolute top-1/2 left-4 hidden -translate-y-1/2 rounded-full bg-white/15 p-3 transition hover:bg-white/30 md:block"
+      >
+        <FaChevronLeft />
+      </button>
+      <button
+        onClick={() => irA(actual + 1)}
+        aria-label="Siguiente"
+        className="absolute top-1/2 right-4 hidden -translate-y-1/2 rounded-full bg-white/15 p-3 transition hover:bg-white/30 md:block"
+      >
+        <FaChevronRight />
+      </button>
+
+      {/* Puntitos */}
+      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-3">
+        {SLIDES.map((slide, i) => (
+          <button
+            key={slide.titulo}
+            onClick={() => irA(i)}
+            aria-label={`Ir al destacado ${i + 1}`}
+            aria-current={i === actual}
+            className={`h-2.5 rounded-full transition-all ${
+              i === actual ? "w-8 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
+            }`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
