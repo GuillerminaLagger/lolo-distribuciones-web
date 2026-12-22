@@ -50,9 +50,14 @@ export default async function Pie() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-6 py-5 text-sm">
-          © {anio} {NEGOCIO.nombre} · {NEGOCIO.direccion}, {NEGOCIO.ciudad}
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-5 text-sm">
+          <p>
+            © {anio} {NEGOCIO.nombre} · {NEGOCIO.direccion}, {NEGOCIO.ciudad}
+          </p>
+          <p className="text-[#8fa0c2]">
+            Las imágenes son ilustrativas. Todo pedido está sujeto a disponibilidad de stock.
+          </p>
+        </div>
       </div>
     </footer>
   );

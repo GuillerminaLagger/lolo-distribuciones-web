@@ -16,7 +16,7 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     titulo: "Repuestos automotor y agrícola",
-    texto: "Marcas de primera línea para talleres, comercios y el campo.",
+    texto: "Para talleres, casas de repuestos y el campo.",
     boton: { texto: "Ver productos", href: "/productos" },
     imagen: {
       escritorio: "/fotos/repuestos-escritorio.webp",
@@ -25,21 +25,21 @@ const SLIDES: Slide[] = [
     },
   },
   {
-    titulo: "Pedí por WhatsApp",
-    texto: "Contanos qué necesitás y te preparamos el pedido.",
+    titulo: "Línea agrícola",
+    texto: "Correas, rodamientos y repuestos para cosecha y siembra.",
     boton: {
-      texto: "Hacer un pedido",
-      href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería hacer un pedido.")}`,
+      texto: "Consultar por WhatsApp",
+      href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería consultar por repuestos agrícolas.")}`,
     },
     imagen: {
-      escritorio: "/fotos/caja-escritorio.webp",
-      celular: "/fotos/caja-celular.webp",
-      alt: "Caja de Lolo Distribuciones lista para enviar",
+      escritorio: "/fotos/campo-escritorio.webp",
+      celular: "/fotos/campo-celular.webp",
+      alt: "Cosechadora trabajando en un campo de trigo al atardecer",
     },
   },
   {
-    titulo: "Te lo enviamos a donde estés",
-    texto: "Despachamos a todo el país.",
+    titulo: "Envíos a todo el país",
+    texto: "Separamos tu pedido y lo despachamos en el día.",
     boton: {
       texto: "Consultar envío",
       href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería consultar por un envío.")}`,
@@ -51,16 +51,16 @@ const SLIDES: Slide[] = [
     },
   },
   {
-    titulo: "También para el campo",
-    texto: "Correas agrícolas, rodamientos y más para tu maquinaria.",
+    titulo: "Hacé tu consulta por WhatsApp",
+    texto: "Estamos para asesorarte.",
     boton: {
-      texto: "Consultar por WhatsApp",
-      href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería consultar por repuestos agrícolas.")}`,
+      texto: "Hacer un pedido",
+      href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería cotizar un pedido.")}`,
     },
     imagen: {
-      escritorio: "/fotos/campo-escritorio.webp",
-      celular: "/fotos/campo-celular.webp",
-      alt: "Cosechadora trabajando en un campo de trigo al atardecer",
+      escritorio: "/fotos/caja-escritorio.webp",
+      celular: "/fotos/caja-celular.webp",
+      alt: "Caja de Lolo Distribuciones lista para enviar",
     },
   },
 ];
