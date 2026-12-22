@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { NEGOCIO, MARCAS_PRINCIPALES } from "@/lib/datos";
-import LogoMarca from "@/components/LogoMarca";
+import { NEGOCIO } from "@/lib/datos";
 
 type Slide = {
   antetitulo?: string;
@@ -13,7 +12,6 @@ type Slide = {
   texto: string;
   boton: { texto: string; href: string };
   imagen?: { escritorio: string; celular: string; alt: string };
-  conMarcas?: boolean;
 };
 
 const SLIDES: Slide[] = [
@@ -22,7 +20,6 @@ const SLIDES: Slide[] = [
     titulo: "Repuestos automotor y agrícola",
     texto: "Marcas de primera línea para talleres, comercios y el campo.",
     boton: { texto: "Ver productos", href: "/productos" },
-    conMarcas: true,
   },
   {
     titulo: "Te lo enviamos a donde estés",
@@ -102,7 +99,7 @@ export default function Carrusel() {
               </>
             )}
 
-            <div className="relative mx-auto grid h-full max-w-7xl items-start gap-12 px-6 pt-16 lg:grid-cols-2 lg:items-center lg:pt-0">
+            <div className="relative mx-auto grid h-full max-w-7xl items-start gap-12 px-6 pt-16 lg:items-center lg:pt-0">
               <div
                 className={`flex max-w-xl flex-col gap-5 ${activo ? "motion-safe:animate-subir" : ""}`}
               >
@@ -127,50 +124,42 @@ export default function Carrusel() {
                   )}
                 </div>
               </div>
-
-              {slide.conMarcas && (
-                <ul aria-label="Marcas principales" className="hidden grid-cols-2 gap-4 lg:grid">
-                  {MARCAS_PRINCIPALES.map((marca) => (
-                    <li key={marca.nombre}>
-                      <LogoMarca {...marca} grande />
-                    </li>
-                  ))}
-                </ul>
-              )}
             </div>
           </div>
         );
       })}
 
-      {/* Flechas (solo compu) */}
-      <button
-        onClick={() => irA(actual - 1)}
-        aria-label="Anterior"
-        className="absolute top-1/2 left-4 hidden -translate-y-1/2 rounded-full bg-white/15 p-3 transition hover:bg-white/30 md:block"
-      >
-        <FaChevronLeft />
-      </button>
-      <button
-        onClick={() => irA(actual + 1)}
-        aria-label="Siguiente"
-        className="absolute top-1/2 right-4 hidden -translate-y-1/2 rounded-full bg-white/15 p-3 transition hover:bg-white/30 md:block"
-      >
-        <FaChevronRight />
-      </button>
+           {/* Controles: flechas + puntitos */}
+      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-4">
+        <button
+          onClick={() => irA(actual - 1)}
+          aria-label="Anterior"
+          className="hidden rounded-full bg-white/15 p-2.5 transition hover:bg-white/30 md:block"
+        >
+          <FaChevronLeft />
+        </button>
 
-      {/* Puntitos */}
-      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-3">
-        {SLIDES.map((slide, i) => (
-          <button
-            key={slide.titulo}
-            onClick={() => irA(i)}
-            aria-label={`Ir al destacado ${i + 1}`}
-            aria-current={i === actual}
-            className={`h-2.5 rounded-full transition-all ${
-              i === actual ? "w-8 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
-            }`}
-          />
-        ))}
+        <div className="flex gap-3">
+          {SLIDES.map((slide, i) => (
+            <button
+              key={slide.titulo}
+              onClick={() => irA(i)}
+              aria-label={`Ir al destacado ${i + 1}`}
+              aria-current={i === actual}
+              className={`h-2.5 rounded-full transition-all ${
+                i === actual ? "w-8 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          onClick={() => irA(actual + 1)}
+          aria-label="Siguiente"
+          className="hidden rounded-full bg-white/15 p-2.5 transition hover:bg-white/30 md:block"
+        >
+          <FaChevronRight />
+        </button>
       </div>
     </section>
   );

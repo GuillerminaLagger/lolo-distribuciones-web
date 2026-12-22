@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NEGOCIO } from "@/lib/datos";
-import { Anonymous_Pro } from "next/font/google";
 
 async function anioActual() {
   "use cache";
@@ -15,11 +14,13 @@ export default async function Pie() {
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="self-start justify-self-start rounded-xl bg-white px-4 py-3">
           <Image
-            src="/logo-lolo.png"
+            src="/logo.png"
             alt="Lolo Distribuciones"
-            width={100}
-            height={52}
-          />
+            width={1000}
+            height={477}
+            style={{ width: "130px", height: "auto" }}
+        />
+          
         </div>
 
         <div className="flex flex-col gap-1.5">

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "..";
 
 /* paleta y tipografias de Lolo Distribuciones (sacadas del logo) */
 @theme inline {
@@ -46,6 +47,7 @@
   }
 
     --animate-cinta: cinta 40s linear infinite;
+    --animate-marcas: cinta 70s linear infinite;
 
   @keyframes cinta {
     from { transform: translateX(0); }

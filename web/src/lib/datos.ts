@@ -61,12 +61,6 @@ export const RUBROS = [
   "Líquidos refrigerantes",
 ];
 
-// Marcas con las que trabajamos
-export const MARCAS = [
-  "SKF", "Dayco", "ZKL", "NSK", "NTN", "Wega", "Mann", "Shell",
-  "Continental", "Gates", "SABO", "Timken", "ETMA", "Everwear",
-];
-
 // Historia del negocio
 export const HISTORIA = [
   { anio: "2006", texto: "Empezamos a vender repuestos." },
@@ -80,9 +74,36 @@ export type Marca = {
   escala?: number;
 };
 
-export const MARCAS_PRINCIPALES: Marca[] = [
+// Marcas con las que trabajamos (logos en public/marcas)
+export const MARCAS: Marca[] = [
   { nombre: "SKF", logo: "/marcas/skf.png" },
   { nombre: "Dayco", logo: "/marcas/dayco.png" },
   { nombre: "ZKL", logo: "/marcas/zkl.png", escala: 1.4 },
   { nombre: "NTN", logo: "/marcas/ntn.png" },
+  { nombre: "NSK", logo: "/marcas/nsk.png" },
+  { nombre: "Timken", logo: "/marcas/timken.png" },
+  { nombre: "Koyo", logo: "/marcas/koyo.png" },
+  { nombre: "INA", logo: "/marcas/ina.png" },
+  { nombre: "Fersa", logo: "/marcas/fersa.png" },
+  { nombre: "Gates", logo: "/marcas/gates.png" },
+  { nombre: "Continental", logo: "/marcas/continental.png" },
+  { nombre: "Bosch", logo: "/marcas/bosch.png" },
+  { nombre: "NGK", logo: "/marcas/ngk.png" },
+  { nombre: "Wega", logo: "/marcas/wega.png" },
+  { nombre: "Mann", logo: "/marcas/mann.png" },
+  { nombre: "Shell", logo: "/marcas/shell.png" },
+  { nombre: "Michelin", logo: "/marcas/michelin.png" },
+  { nombre: "SABO", logo: "/marcas/sabo.png" },
+  { nombre: "Nakata", logo: "/marcas/nakata.png" },
+  { nombre: "ETMA", logo: "/marcas/etma.png" },
+  { nombre: "Everwear", logo: "/marcas/everwear.png" },
+  { nombre: "Peer", logo: "/marcas/peer.png" },
+  { nombre: "Toprol", logo: "/marcas/toprol.png" },
+  { nombre: "Vernet", logo: "/marcas/vernet.png" },
+  { nombre: "Dolz", logo: "/marcas/dolz.png" },
+  { nombre: "CTC", logo: "/marcas/ctc.png" },
+  { nombre: "DBH", logo: "/marcas/dbh.png" },
+  { nombre: "GKG", logo: "/marcas/gkg.png" },
+  { nombre: "HZZN", logo: "/marcas/hzzn.png" },
+  { nombre: "SAV", logo: "/marcas/sav.png" },
 ];
