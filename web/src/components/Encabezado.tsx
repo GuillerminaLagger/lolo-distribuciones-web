@@ -3,14 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { MENU, NEGOCIO } from "@/lib/datos";
+import { MENU } from "@/lib/datos";
 
 // Mensajes de la cinta superior
 const MENSAJES_CINTA = [
-  "Envíos a todo el país",
   "Repuestos automotor y agrícola",
-  `WhatsApp ${NEGOCIO.whatsapp}`,
-  NEGOCIO.horario,
+  "Venta mayorista y minorista",
+  "Envíos a todo el país",
 ];
 
 export default function Encabezado() {
@@ -20,16 +19,15 @@ export default function Encabezado() {
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm">
       {/* Franja superior */}
-            {/* Cinta superior en movimiento */}
+      {/* Cinta superior en movimiento */}
       <div className="overflow-hidden bg-marino py-2.5 text-sm font-bold text-white uppercase">
         <div className="flex w-max motion-safe:animate-cinta hover:[animation-play-state:paused]">
           {[0, 1].map((copia) => (
             <ul key={copia} aria-hidden={copia === 1} className="flex shrink-0">
-              {[...MENSAJES_CINTA, ...MENSAJES_CINTA].map((mensaje, i) => (
-                <li key={i} className="flex items-center gap-8 px-8 whitespace-nowrap">
-                  {mensaje}
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#5b8def]" />
-                </li>
+              {[...MENSAJES_CINTA, ...MENSAJES_CINTA, ...MENSAJES_CINTA].map((mensaje, i) => (<li key={i} className="flex items-center gap-8 px-8 whitespace-nowrap">
+                {mensaje}
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#5b8def]" />
+              </li>
               ))}
             </ul>
           ))}
@@ -38,7 +36,7 @@ export default function Encabezado() {
 
       {/* Barra principal */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
-             <Link href="/" aria-label="Ir al inicio" className="shrink-0">
+        <Link href="/" aria-label="Ir al inicio" className="shrink-0">
           <Image
             src="/logo.png"
             alt="Lolo Distribuciones"

@@ -16,7 +16,7 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     titulo: "Repuestos automotor y agrícola",
-    texto: "Para talleres, casas de repuestos y el campo.",
+     texto: "Venta mayorista y minorista para talleres, casas de repuestos y el campo.",
     boton: { texto: "Ver productos", href: "/productos" },
     imagen: {
       escritorio: "/fotos/repuestos-escritorio.webp",
