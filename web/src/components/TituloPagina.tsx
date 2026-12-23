@@ -1,6 +1,6 @@
 type Props = {
   titulo: string;
-  subtitulo: string;
+  subtitulo?: string;
 };
 
 export default function TituloPagina({ titulo, subtitulo }: Props) {
@@ -10,7 +10,7 @@ export default function TituloPagina({ titulo, subtitulo }: Props) {
         <h1 className="font-titulo text-5xl leading-none font-extrabold md:text-6xl">
           {titulo}
         </h1>
-        <p className="max-w-2xl text-lg text-[#c7d3ea]">{subtitulo}</p>
+        {subtitulo && <p className="max-w-2xl text-lg text-[#c7d3ea]">{subtitulo}</p>}
       </div>
     </section>
   );

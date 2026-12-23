@@ -16,10 +16,7 @@ export default function Contacto() {
 
   return (
     <main>
-      <TituloPagina
-        titulo="Contacto"
-        subtitulo="La forma más rápida de consultarnos es por WhatsApp."
-      />
+      <TituloPagina titulo="Contacto" />
 
       {/* Datos + mapa */}
       <section className="mx-auto flex max-w-7xl flex-wrap gap-6 px-6 py-16">

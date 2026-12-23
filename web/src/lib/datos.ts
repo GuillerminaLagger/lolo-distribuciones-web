@@ -15,7 +15,7 @@ export const NEGOCIO = {
 
 export const MENU = [
   { texto: "Productos", href: "/productos" },
-  { texto: "Marcas", href: "/#marcas" },
+  { texto: "Marcas", href: "/marcas" },
   { texto: "Empresa", href: "/empresa" },
   { texto: "Contacto", href: "/contacto" },
 ];

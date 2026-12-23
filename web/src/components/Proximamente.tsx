@@ -12,8 +12,7 @@ type Props = {
 export default function Proximamente({ titulo, texto, mensajeWhatsapp }: Props) {
   return (
     <main>
-      <TituloPagina titulo={titulo} subtitulo="Estamos preparando esta sección." />
-
+      <TituloPagina titulo={titulo} />
       <section className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 py-20 text-center">
         <p className="text-xl">{texto}</p>
 
