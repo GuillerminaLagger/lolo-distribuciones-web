@@ -15,7 +15,7 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    titulo: "Repuestos automotor y agrícola",
+    titulo: "REPUESTOS AUTOMOTOR Y AGRÍCOLA",
      texto: "Venta mayorista y minorista para talleres, casas de repuestos y el campo.",
     boton: { texto: "Ver productos", href: "/productos" },
     imagen: {
@@ -25,7 +25,7 @@ const SLIDES: Slide[] = [
     },
   },
   {
-    titulo: "Línea agrícola",
+    titulo: "LÍNEA AGRÍCOLA",
     texto: "Correas, rodamientos y repuestos para cosecha y siembra.",
     boton: {
       texto: "Consultar por WhatsApp",
@@ -38,7 +38,7 @@ const SLIDES: Slide[] = [
     },
   },
   {
-    titulo: "Envíos a todo el país",
+    titulo: "ENVÍOS A TODO EL PAÍS",
     texto: "Separamos tu pedido y lo despachamos en el día.",
     boton: {
       texto: "Consultar envío",
@@ -51,7 +51,7 @@ const SLIDES: Slide[] = [
     },
   },
   {
-    titulo: "Hacé tu consulta por WhatsApp",
+    titulo: "HACÉ TU CONSULTA POR WHATSAPP",
     texto: "Estamos para asesorarte.",
     boton: {
       texto: "Hacer un pedido",
