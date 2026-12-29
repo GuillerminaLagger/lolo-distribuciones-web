@@ -44,9 +44,9 @@ const SLIDES: Slide[] = [
       texto: "Consultar envío",
       href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería consultar por un envío.")}`,
     },
-    imagen: {
-      escritorio: "/fotos/envios-escritorio.webp",
-      celular: "/fotos/envios-celular.webp",
+      imagen: {
+      escritorio: "/fotos/envios-v2-escritorio.webp",
+      celular: "/fotos/envios-v2-celular.webp",
       alt: "Camioneta de Lolo Distribuciones en una ruta entre campos",
     },
   },
