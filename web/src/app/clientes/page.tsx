@@ -5,14 +5,13 @@ import PestanasClientes from "@/components/PestanaClientes";
 export const metadata: Metadata = {
   title: "Clientes | Lolo Distribuciones",
   description:
-    "Cuenta de cliente para talleres, mecánicos, comercios y empresas: precios, stock y pedidos desde la web.",
+    "Cuenta de cliente para talleres, mecánicos, comercios y empresas: acceso a la lista de precios y atención directa.",
 };
 
 const BENEFICIOS = [
-  { titulo: "Precios actualizados", texto: "Ves el precio de cada artículo." },
-  { titulo: "Stock disponible", texto: "Sabés qué hay antes de pedir." },
-  { titulo: "Pedidos desde la web", texto: "Armás el pedido cuando quieras." },
-  { titulo: "Historial de pedidos", texto: "Repetís un pedido en un clic." },
+  { titulo: "Precios para clientes", texto: "Accedés a la lista de precios actualizada." },
+  { titulo: "Atención directa", texto: "Pedidos y consultas por WhatsApp, con respuesta personalizada." },
+  { titulo: "Envíos a todo el país", texto: "Coordinamos el transporte que te quede mejor." },
 ];
 
 export default function Clientes() {
@@ -25,8 +24,8 @@ export default function Clientes() {
             Tu cuenta de cliente
           </h1>
           <p className="text-lg leading-relaxed text-[#c7d3ea]">
-            Para talleres, mecánicos, comercios y empresas. Cada cuenta la
-            revisamos y aprobamos nosotros.
+            Para talleres, mecánicos, comercios y empresas. Cada solicitud se revisa antes de
+            aprobarla.
           </p>
           <ul className="flex flex-col gap-5">
             {BENEFICIOS.map((b) => (
