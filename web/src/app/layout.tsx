@@ -19,11 +19,18 @@ const barlowSemiCondensed = Barlow_Semi_Condensed({
   variable: "--font-barlow-semi-condensed",
 });
 
-// Título y descripción que muestran el navegador y Google
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lolodistribuciones.vercel.app"),
   title: "Lolo Distribuciones | Repuestos automotor y agrícola",
   description:
-    "Rodamientos, correas, filtros, kits y mucho más para talleres, comercios y el campo. Envíos a todo el país.",
+    "Distribuidora de repuestos automotor y agrícola en Rafaela, Santa Fe. Rodamientos, correas, filtros y kits de las principales marcas, con envíos a todo el país.",
+  openGraph: {
+    title: "Lolo Distribuciones",
+    description: "Repuestos automotor y agrícola en Rafaela, Santa Fe. Envíos a todo el país.",
+    siteName: "Lolo Distribuciones",
+    locale: "es_AR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

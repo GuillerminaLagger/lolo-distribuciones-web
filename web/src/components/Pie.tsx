@@ -23,27 +23,27 @@ export default async function Pie() {
           />
         </Link>
 
-        <nav aria-label="Secciones" className="flex flex-col gap-1.5">
+        <nav aria-label="Secciones" className="flex flex-col gap-0.5">
           <strong className="text-white">Secciones</strong>
           {MENU.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-white">
+            <Link key={item.href} href={item.href} className="py-1 hover:text-white">
               {item.texto}
             </Link>
           ))}
         </nav>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-0.5">
           <strong className="text-white">Clientes</strong>
-          <Link href="/clientes" className="hover:text-white">Soy cliente</Link>
-          <Link href="/clientes?pestana=nuevo" className="hover:text-white">Quiero ser cliente</Link>
+          <Link href="/clientes" className="py-1 hover:text-white">Soy cliente</Link>
+          <Link href="/clientes?pestana=nuevo" className="py-1 hover:text-white">Quiero ser cliente</Link>
         </div>
 
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-0.5">
           <strong className="text-white">Contacto</strong>
-          <a href={NEGOCIO.whatsappLink} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+          <a href={NEGOCIO.whatsappLink} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-white">
             WhatsApp {NEGOCIO.whatsapp}
           </a>
-          <a href={NEGOCIO.instagramLink} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+          <a href={NEGOCIO.instagramLink} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-white">
             {NEGOCIO.instagram}
           </a>
         </div>

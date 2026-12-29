@@ -16,7 +16,7 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     titulo: "REPUESTOS AUTOMOTOR Y AGRÍCOLA",
-     texto: "Venta mayorista y minorista para talleres, casas de repuestos y el campo.",
+    texto: "Venta mayorista y minorista para talleres, casas de repuestos y el campo.",
     boton: { texto: "Ver productos", href: "/productos" },
     imagen: {
       escritorio: "/fotos/repuestos-escritorio.webp",
@@ -44,7 +44,7 @@ const SLIDES: Slide[] = [
       texto: "Consultar envío",
       href: `${NEGOCIO.whatsappLink}?text=${encodeURIComponent("Hola, quería consultar por un envío.")}`,
     },
-      imagen: {
+    imagen: {
       escritorio: "/fotos/envios-v2-escritorio.webp",
       celular: "/fotos/envios-v2-celular.webp",
       alt: "Camioneta de Lolo Distribuciones en una ruta entre campos",
@@ -164,16 +164,20 @@ export default function Carrusel() {
             <FaChevronLeft />
           </button>
 
-          <div className="flex gap-3">
+          <div className="flex">
             {SLIDES.map((slide, i) => (
               <button
                 key={slide.titulo}
                 onClick={() => irA(i)}
                 aria-label={`Ir al destacado ${i + 1}`}
                 aria-current={i === actual}
-                className={`h-2.5 rounded-full transition-all ${i === actual ? "w-8 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"
-                  }`}
-              />
+                className="group p-2"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all ${i === actual ? "w-8 bg-white" : "w-2.5 bg-white/50 group-hover:bg-white/80"
+                    }`}
+                />
+              </button>
             ))}
           </div>
 

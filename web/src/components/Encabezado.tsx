@@ -43,8 +43,7 @@ export default function Encabezado() {
             width={1000}
             height={477}
             priority
-            style={{ width: "170px", height: "auto" }}
-          />
+            className="h-auto w-[130px] md:w-[170px]" />
         </Link>
 
         {/* Menú de escritorio (se oculta en celulares) */}
